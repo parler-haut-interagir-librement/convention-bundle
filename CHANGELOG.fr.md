@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c1389d49d08eb9801480a18863088915dfa9933e8f9d9d0853235e48cecbc3f2 -->
+<!-- phil-dev source-sha256=b0fd035cb22d81b311469610ddbb5fa99a0b4337337a92a9e6b0253e3942a220 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/convention-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-22
+
+### Sécurité
+
+- Exige `phil/calendar-bundle` 0.4.0-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.0-alpha - 2026-12-18
 
@@ -51,4 +58,3 @@ Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://k
 
 - Les dépendances de développement prennent `phil/commerce-bundle` 0.6, la version mineure qui sort avec lui, et aucune
   plus ancienne.
-
