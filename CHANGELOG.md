@@ -6,6 +6,25 @@ All notable changes to `phil/convention-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements accept `phil/commerce-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
+### Security
+
+- **Break.** The sign-ups always run under locks: `lock_factory: null` is refused, and the container does not build
+  without the service `lock.factory`, which was left out without a word. Two people could take the last seat, or one
+  person two seats at the same time. Configure `framework.lock` with a store every server shares.
+
+### Fixed
+
+- A listener that throws no longer keeps the other events of the same change from being dispatched: when a paid session
+  was cancelled, one failure hid the `PaidSeatReleased` of every seat after it, and the refunds owed with them.
+  `Programme` dispatches every event, then throws the first failure.
+
 ## 0.1.1-alpha - 2026-12-22
 
 ### Security

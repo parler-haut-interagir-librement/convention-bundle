@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b0fd035cb22d81b311469610ddbb5fa99a0b4337337a92a9e6b0253e3942a220 -->
+<!-- phil-dev source-sha256=bbc6078b1bac16283b72d3159320e3a51ecdf03f5cbf58c3ec077b831563d2c5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/convention-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/commerce-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Sécurité
+
+- **Rupture.** Les inscriptions se font toujours sous des verrous : `lock_factory: null` est refusé, et le conteneur
+  ne se construit pas sans le service `lock.factory`, dont l'absence était passée sous silence. Deux personnes
+  pouvaient prendre la dernière place, ou une personne deux places à la même heure. Configurez `framework.lock` avec
+  un magasin que tous les serveurs partagent.
+
+### Corrigé
+
+- Un écouteur qui lève une exception n'empêche plus les autres événements du même changement de partir : à l'annulation
+  d'une séance payée, une seule erreur cachait le `PaidSeatReleased` de toutes les places suivantes, et les
+  remboursements dus avec eux. `Programme` envoie tous les événements, puis lève la première erreur.
 
 ## 0.1.1-alpha - 2026-12-22
 
