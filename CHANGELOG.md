@@ -6,6 +6,34 @@ All notable changes to `phil/convention-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2027-01-01
+
+**When upgrading**: run the migration that `doctrine:migrations:diff` writes, which adds the table
+`phil_convention_refunds`. See [From 0.2 to 0.3](UPGRADE.md#from-02-to-03).
+
+### Fixed
+
+- The same refund received twice withdrew another seat of the order, still paid: phil/commerce-bundle announces a refund
+  again when it finishes one that was interrupted. The identifier of each refund handled is now kept, with its seats, in
+  one transaction.
+
+### Added
+
+- `Programme::refund()`: withdraws, once per refund, the seats of an order it paid back. `SessionRefunds` calls it.
+- `PublishedSessions`, the port that tells where the sessions are published of one that is cancelled. `Programme` takes
+  it as its last argument, optional.
+
+### Changed
+
+- Accepts `phil/calendar-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+- **Break.** `ProgrammeStore` gains `recordRefund()`, which a store of your own implements.
+- `Programme::cancelSession()` keeps the event of a published session in the calendar, marked cancelled: the feeds give
+  the same `UID` with `STATUS:CANCELLED` and a higher `SEQUENCE`, where the event stayed as if the session still ran.
+  Call `ProgrammeCalendar::unpublish()` first to remove the event instead. See
+  [The calendar](doc/programme.md#the-calendar).
+- The development requirements accept `phil/commerce-bundle` 0.9, the minor version its main branch opens, as well as
+  0.8.
+
 ## 0.2.1-alpha - 2026-12-29
 
 ### Security
